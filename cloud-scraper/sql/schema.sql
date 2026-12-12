@@ -70,4 +70,5 @@ as $$
   returning j.*;
 $$;
 
+revoke execute on function public.claim_scraper_job() from public, anon, authenticated;
 grant execute on function public.claim_scraper_job() to service_role;
