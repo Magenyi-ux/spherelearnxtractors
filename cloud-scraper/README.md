@@ -35,7 +35,7 @@ In GitHub repository Settings → Secrets and variables → Actions, add:
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
 
-The scheduled workflow runs a small batch every five minutes. You can also run it manually from Actions.
+The root-level `.github/workflows/spherelearn-cloud-worker.yml` workflow runs a small batch every five minutes. You can also run it manually from Actions.
 
 ### 4. Local dashboard
 ```bash
