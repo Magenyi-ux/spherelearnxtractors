@@ -85,13 +85,13 @@ def process_job(job):
 
     while processed_this_run < 20:
         if int(job.get("pages_processed", 0)) >= max_pages:
-            update_job(job_id, {"status": "completed", "updated_at": "now()"})
+            update_job(job_id, {"status": "completed", "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
             return
         pages = api(
             f"crawler_pages?job_id=eq.{job_id}&status=eq.pending&select=id,url,depth&order=id.asc&limit=1"
         )
         if not pages:
-            update_job(job_id, {"status": "completed", "updated_at": "now()"})
+            update_job(job_id, {"status": "completed", "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
             return
         page = pages[0]
         claimed = api(
@@ -105,7 +105,7 @@ def process_job(job):
             api(f"crawler_pages?id=eq.{page['id']}", "PATCH", {"status": "skipped"}, "return=minimal")
             processed_this_run += 1
             job["pages_processed"] = int(job.get("pages_processed", 0)) + 1
-            update_job(job_id, {"pages_processed": job["pages_processed"], "updated_at": "now()"})
+            update_job(job_id, {"pages_processed": job["pages_processed"], "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
             continue
 
         try:
